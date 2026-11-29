@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiệp cưới online</title>
+<meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của chúng tôi.">
+<meta name="theme-color" content="#fbf7ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div id="hearts" aria-hidden="true"></div>
+<audio id="bgm" loop preload="none"></audio>
+<button id="music" class="music" type="button" aria-label="Bật hoặc tắt nhạc nền" hidden><span></span><span></span><span></span></button>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <p class="save">Trân trọng kính mời</p>
+    <h1><span id="hGroom">Chú rể</span><i>&amp;</i><span id="hBride">Cô dâu</span></h1>
+    <p class="hero-date" id="hDate"></p>
+    <p class="hero-lunar" id="hLunar"></p>
+    <a class="btn" href="#rsvp">Xác nhận tham dự</a>
+  </div>
+</header>
+
+<main>
+  <section class="sec" id="countdown">
+    <h2>Đếm ngược đến ngày vui</h2>
+    <div class="cd glass" id="cd" role="timer" aria-live="off">
+      <div><b id="cdD">--</b><small>ngày</small></div>
+      <div><b id="cdH">--</b><small>giờ</small></div>
+      <div><b id="cdM">--</b><small>phút</small></div>
+      <div><b id="cdS">--</b><small>giây</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="couple">
+    <h2>Cô dâu &amp; Chú rể</h2>
+    <div class="couple" id="coupleBox"></div>
+  </section>
+
+  <section class="sec" id="story">
+    <h2>Chuyện tình của chúng mình</h2>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="sec wide" id="gallery">
+    <h2>Album ảnh cưới</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec" id="venue">
+    <h2>Địa điểm tổ chức</h2>
+    <div class="glass venue">
+      <p class="v-name" id="vName"></p>
+      <p id="vTime"></p>
+      <p id="vAddr"></p>
+      <a class="btn" id="vLink" target="_blank" rel="noopener">Chỉ đường</a>
+    </div>
+    <iframe id="map" title="Bản đồ địa điểm tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <section class="sec" id="rsvp">
+    <h2>Xác nhận tham dự &amp; gửi lời chúc</h2>
+    <form class="glass form" id="form">
+      <label>Họ và tên<input name="name" required maxlength="60" autocomplete="name"></label>
+      <label>Bạn sẽ tham dự chứ?
+        <select name="attend"><option value="yes">Có, mình sẽ đến</option><option value="no">Rất tiếc, mình không đến được</option></select>
+      </label>
+      <label>Số người đi cùng<input name="guests" type="number" min="1" max="10" value="1"></label>
+      <label>Lời chúc gửi đến cô dâu chú rể<textarea name="message" rows="3" maxlength="300"></textarea></label>
+      <button class="btn" type="submit">Gửi xác nhận</button>
+      <p class="note" id="formNote" role="status">Thông tin được lưu ngay trên trình duyệt của bạn.</p>
+    </form>
+  </section>
+
+  <section class="sec" id="gift">
+    <h2>Mừng cưới</h2>
+    <div class="glass gift">
+      <img id="qr" alt="Mã QR chuyển khoản mừng cưới" width="220" height="220" loading="lazy">
+      <dl>
+        <dt>Ngân hàng</dt><dd id="bName"></dd>
+        <dt>Số tài khoản</dt><dd id="bNo"></dd>
+        <dt>Chủ tài khoản</dt><dd id="bOwner"></dd>
+      </dl>
+      <button class="btn ghost" id="copy" type="button">Sao chép số tài khoản</button>
+    </div>
+  </section>
+
+  <section class="sec" id="wishes">
+    <h2>Lời chúc từ mọi người</h2>
+    <ul class="wishes" id="wishList"></ul>
+  </section>
+</main>
+
+<footer class="foot"><p id="fNames"></p><p>Cảm ơn bạn đã dành tình cảm cho chúng mình.</p></footer>
+<div class="lb" id="lb" hidden><img alt=""></div>
+<script src="js/main.js" defer></script>
+</body>
+</html>
