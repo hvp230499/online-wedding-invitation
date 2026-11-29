@@ -18,10 +18,10 @@
     return i;
   }
 
-  fetch('data/wedding-data.json')
+  fetch('wedding-data.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
-    .catch(() => { document.body.prepend(el('p', 'note', 'Không đọc được data/wedding-data.json. Hãy chạy qua máy chủ (GitHub Pages hoặc "npx serve") thay vì mở file trực tiếp.')); });
+    .catch(() => { document.body.prepend(el('p', 'note', 'Không đọc được wedding-data.json. Hãy chạy qua máy chủ (GitHub Pages hoặc "npx serve") thay vì mở file trực tiếp.')); });
 
   function init(D) {
     const { bride: b = {}, groom: g = {}, wedding: w = {}, music = {}, bank = {}, story = [], gallery = [], wishes = [] } = D;
