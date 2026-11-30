@@ -1,27 +1,27 @@
 {
   "bride": {
-    "name": "Trần Ngọc Anh",
-    "nickname": "Ngọc Anh",
+    "name": "Võ Thị Mỹ Lầu",
+    "nickname": "Võ Lầu",
     "avatar": "assets/images/bride.jpg",
-    "description": "Cô gái dịu dàng, yêu hoa và những buổi sáng chậm rãi. Với Anh, hạnh phúc là một tách trà nóng và người ngồi đối diện.",
-    "facebook": "https://facebook.com/",
-    "phone": "0900000001"
+    "description": "Cô gái dịu dàng, yêu hoa và những buổi sáng chậm rãi. Với Lầu, hạnh phúc là một tách trà nóng và người ngồi đối diện.",
+    "facebook": "https://www.facebook.com/phuong23041999",
+    "phone": "0981706549"
   },
   "groom": {
-    "name": "Nguyễn Minh Quân",
-    "nickname": "Minh Quân",
+    "name": "Huỳnh Văn Phương",
+    "nickname": "Huỳnh Phương",
     "avatar": "assets/images/groom.jpg",
-    "description": "Chàng kỹ sư trầm tính, thích nấu ăn và đi bộ đường dài. Quân tin rằng những điều bền lâu bắt đầu từ sự chân thành.",
-    "facebook": "https://facebook.com/",
-    "phone": "0900000002"
+    "description": "Chàng kỹ sư trầm tính, thích nấu ăn và đi bộ đường dài. Phương tin rằng những điều bền lâu bắt đầu từ sự chân thành.",
+    "facebook": "https://www.facebook.com/lau.vothimy",
+    "phone": "0964620663"
   },
   "wedding": {
-    "date": "2027-01-16",
-    "time": "10:30",
-    "lunarDate": "Nhằm ngày 09 tháng 12 năm Bính Ngọ",
-    "venue": "Trung tâm Tiệc cưới Hoa Sen",
-    "address": "12 Lê Lợi, Phú Hội, Huế, Thừa Thiên Huế",
-    "googleMap": "https://www.google.com/maps/search/?api=1&query=12+Le+Loi+Hue"
+    "date": "2027-04-17",
+    "time": "11:30",
+    "lunarDate": "Nhằm ngày 11 tháng 03 năm Bính Ngọ",
+    "venue": "Tư gia",
+    "address": "Xã Phú Vinh, Thành phố Huế",
+    "googleMap": "https://maps.app.goo.gl/m4RGHt3pPbxkueD3A"
   },
   "music": {
     "url": "assets/music/wedding.mp3"
@@ -35,27 +35,27 @@
   },
   "story": [
     {
-      "date": "Tháng 3, 2019",
+      "date": "Tháng 7, 2021",
       "title": "Lần đầu gặp gỡ",
-      "text": "Một buổi chiều mưa ở quán cà phê nhỏ bên sông Hương, hai người xa lạ chung một mái hiên.",
+      "text": "Một buổi tiếp sức mùa thi, hai người xa lạ chung một chiến dịch.",
       "image": ""
     },
     {
-      "date": "Tháng 10, 2020",
+      "date": "Tháng 12, 2021",
       "title": "Lời yêu đầu tiên",
-      "text": "Sau nhiều tháng nhắn tin mỗi tối, Quân đã đủ can đảm nói ra điều giấu kín trong lòng.",
+      "text": "Sau nhiều tháng nhắn tin mỗi tối, Phương đã đủ can đảm nói ra điều giấu kín trong lòng.",
       "image": ""
     },
     {
-      "date": "Tháng 6, 2024",
+      "date": "Tháng 11, 2025",
       "title": "Chuyến đi đầu tiên cùng nhau",
       "text": "Hai chiếc ba lô, một cung đường dài và lời hứa sẽ cùng nhau đi hết những chặng sau.",
       "image": ""
     },
     {
-      "date": "Tháng 9, 2026",
-      "title": "Lời cầu hôn",
-      "text": "Dưới ánh đèn vàng của ngày mưa năm ấy, Anh nói đồng ý.",
+      "date": "Ngày 16, Tháng 11, 2025",
+      "title": "Lời dặm ngõ",
+      "text": "Hai bên gia đình chính thưc gặp mặt và xin phép cho đôi bạn trẻ chính thức quen nhau.",
       "image": ""
     }
   ],

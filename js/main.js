@@ -18,10 +18,16 @@
     return i;
   }
 
-  fetch('wedding-data.json')
+  function openCover() {
+    const c = $('#cover');
+    document.body.classList.remove('locked');
+    if (c) { c.classList.add('out'); setTimeout(() => c.remove(), 1000); }
+  }
+
+  fetch('data/wedding-data.json')
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
-    .catch(() => { document.body.prepend(el('p', 'note', 'Không đọc được wedding-data.json. Hãy chạy qua máy chủ (GitHub Pages hoặc "npx serve") thay vì mở file trực tiếp.')); });
+    .catch(() => { openCover(); document.body.prepend(el('p', 'note', 'Không đọc được data/wedding-data.json. Hãy chạy qua máy chủ (GitHub Pages hoặc "npx serve") thay vì mở file trực tiếp.')); });
 
   function init(D) {
     const { bride: b = {}, groom: g = {}, wedding: w = {}, music = {}, bank = {}, story = [], gallery = [], wishes = [] } = D;
@@ -53,7 +59,9 @@
     album(gallery);
     map(w);
     gift(bank);
-    audio(music.url);
+    const play = audio(music.url);
+    $('#cNames').textContent = `${gn} & ${bn}`;
+    $('#open').onclick = () => { if (play) play(); openCover(); }; // chạm của khách cho phép trình duyệt phát nhạc
     rsvp(wishes);
     effects();
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
@@ -139,11 +147,23 @@
     bt.hidden = false;
     const sync = () => bt.classList.toggle('on', !a.paused);
     a.addEventListener('play', sync); a.addEventListener('pause', sync);
-    const start = () => a.play().catch(() => {});
-    a.play().catch(() => { // trình duyệt chặn tự phát: bật ở lần chạm đầu tiên
-      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, start, { once: true, passive: true }));
-    });
-    bt.onclick = () => (a.paused ? start() : a.pause());
+    // Trình duyệt chỉ cho phát khi người dùng đã tương tác, nên thử lại ở mỗi lần cuộn/chạm cho đến khi được
+    let off = false, busy = false; // off: khách đã tự tắt nhạc thì không tự bật lại
+    const evs = ['scroll', 'wheel', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'keydown', 'click'];
+    const unbind = () => evs.forEach(ev => removeEventListener(ev, attempt));
+    function attempt(e) {
+      if (off || busy || (e && bt.contains(e.target))) return;
+      busy = true;
+      a.play().then(() => { unbind(); bt.classList.remove('hint'); }).catch(() => {}).finally(() => { busy = false; });
+    }
+    evs.forEach(ev => addEventListener(ev, attempt, { passive: true }));
+    a.play().then(unbind).catch(() => bt.classList.add('hint'));
+    bt.onclick = e => {
+      e.stopPropagation();
+      if (a.paused) { off = false; a.play().then(() => bt.classList.remove('hint')).catch(() => {}); }
+      else { off = true; a.pause(); }
+    };
+    return () => { off = false; a.play().then(() => { unbind(); bt.classList.remove('hint'); }).catch(() => {}); };
   }
 
   function rsvp(base) {
