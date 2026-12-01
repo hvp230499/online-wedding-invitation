@@ -13,10 +13,14 @@
 <noscript><style>.cover{display:none}body.locked{overflow:auto}</style></noscript>
 </head>
 <body class="locked">
+<div class="page-progress" id="pageProgress" aria-hidden="true"></div>
 <div class="cover" id="cover" role="dialog" aria-label="Mở thiệp cưới">
-  <div>
+  <div class="cover-card">
+    <span class="cover-flower flower-one" aria-hidden="true">❀</span>
+    <span class="cover-flower flower-two" aria-hidden="true">❀</span>
     <p class="save">Thiệp mời cưới</p>
     <p class="c-names" id="cNames">&nbsp;</p>
+    <div class="cover-divider"><span></span><i>&amp;</i><span></span></div>
     <button class="btn" id="open" type="button">Mở thiệp</button>
   </div>
 </div>
@@ -26,6 +30,7 @@
 <button id="music" class="music" type="button" aria-label="Bật hoặc tắt nhạc nền" hidden><span></span><span></span><span></span></button>
 
 <header class="hero" id="top">
+  <div class="hero-ornament" aria-hidden="true"><span>❀</span></div>
   <div class="hero-in">
     <p class="save">Trân trọng kính mời</p>
     <h1><span id="hGroom">Chú rể</span><i>&amp;</i><span id="hBride">Cô dâu</span></h1>
@@ -33,6 +38,7 @@
     <p class="hero-lunar" id="hLunar"></p>
     <a class="btn" href="#rsvp">Xác nhận tham dự</a>
   </div>
+  <a class="scroll-cue" href="#countdown" aria-label="Cuộn xuống"><span></span></a>
 </header>
 
 <main>
@@ -63,13 +69,7 @@
 
   <section class="sec" id="venue">
     <h2>Địa điểm tổ chức</h2>
-    <div class="glass venue">
-      <p class="v-name" id="vName"></p>
-      <p id="vTime"></p>
-      <p id="vAddr"></p>
-      <a class="btn" id="vLink" target="_blank" rel="noopener">Chỉ đường</a>
-    </div>
-    <iframe id="map" title="Bản đồ địa điểm tiệc cưới" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="venues" id="venues"></div>
   </section>
 
   <section class="sec" id="rsvp">

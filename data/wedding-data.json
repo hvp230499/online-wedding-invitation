@@ -2,7 +2,7 @@
   "bride": {
     "name": "Võ Thị Mỹ Lầu",
     "nickname": "Võ Lầu",
-    "avatar": "assets/images/bride.jpg",
+    "avatar": "assets/images/lau/img5.jpg",
     "description": "Cô gái dịu dàng, yêu hoa và những buổi sáng chậm rãi. Với Lầu, hạnh phúc là một tách trà nóng và người ngồi đối diện.",
     "facebook": "https://www.facebook.com/phuong23041999",
     "phone": "0981706549"
@@ -10,7 +10,7 @@
   "groom": {
     "name": "Huỳnh Văn Phương",
     "nickname": "Huỳnh Phương",
-    "avatar": "assets/images/groom.jpg",
+    "avatar": "assets/images/lau/img18.jpg",
     "description": "Chàng kỹ sư trầm tính, thích nấu ăn và đi bộ đường dài. Phương tin rằng những điều bền lâu bắt đầu từ sự chân thành.",
     "facebook": "https://www.facebook.com/lau.vothimy",
     "phone": "0964620663"
@@ -19,9 +19,26 @@
     "date": "2027-04-17",
     "time": "11:30",
     "lunarDate": "Nhằm ngày 11 tháng 03 năm Bính Ngọ",
-    "venue": "Tư gia",
-    "address": "Xã Phú Vinh, Thành phố Huế",
-    "googleMap": "https://maps.app.goo.gl/m4RGHt3pPbxkueD3A"
+    "heroImage": "assets/images/lau/img16.jpg",
+    "heroPosition": "50% 50%",
+    "venues": [
+      {
+        "title": "Tiệc Vu Quy",
+        "name": "Tư gia cô dâu",
+        "address": "Trại Mộc Ông Quý",
+        "googleMap": "https://maps.app.goo.gl/7UBovgpBmKciRoVUA",
+        "latitude": 16.4489759,
+        "longitude": 107.7822064
+      },
+      {
+        "title": "Tiệc Thành Hôn",
+        "name": "Tư gia chú rể",
+        "address": "Thôn Vinh Thanh Nam, xã Phú Vinh",
+        "googleMap": "https://maps.app.goo.gl/m4RGHt3pPbxkueD3A",
+        "latitude": 16.4293991,
+        "longitude": 107.7912655
+      }
+    ]
   },
   "music": {
     "url": "assets/music/wedding.mp3"
@@ -38,34 +55,33 @@
       "date": "Tháng 7, 2021",
       "title": "Lần đầu gặp gỡ",
       "text": "Một buổi tiếp sức mùa thi, hai người xa lạ chung một chiến dịch.",
-      "image": ""
+      "image": "assets/images/lau/img7.jpg"
     },
     {
       "date": "Tháng 12, 2021",
       "title": "Lời yêu đầu tiên",
       "text": "Sau nhiều tháng nhắn tin mỗi tối, Phương đã đủ can đảm nói ra điều giấu kín trong lòng.",
-      "image": ""
+      "image": "assets/images/lau/img8.jpg"
     },
     {
       "date": "Tháng 11, 2025",
       "title": "Chuyến đi đầu tiên cùng nhau",
       "text": "Hai chiếc ba lô, một cung đường dài và lời hứa sẽ cùng nhau đi hết những chặng sau.",
-      "image": ""
+      "image": "assets/images/lau/img10.jpg"
     },
     {
       "date": "Ngày 16, Tháng 11, 2025",
       "title": "Lời dặm ngõ",
       "text": "Hai bên gia đình chính thưc gặp mặt và xin phép cho đôi bạn trẻ chính thức quen nhau.",
-      "image": ""
+      "image": "assets/images/lau/img17.jpg"
     }
   ],
   "gallery": [
-    { "src": "assets/images/gallery-1.jpg", "alt": "Ảnh cưới 1" },
-    { "src": "assets/images/gallery-2.jpg", "alt": "Ảnh cưới 2" },
-    { "src": "assets/images/gallery-3.jpg", "alt": "Ảnh cưới 3" },
-    { "src": "assets/images/gallery-4.jpg", "alt": "Ảnh cưới 4" },
-    { "src": "assets/images/gallery-5.jpg", "alt": "Ảnh cưới 5" },
-    { "src": "assets/images/gallery-6.jpg", "alt": "Ảnh cưới 6" }
+    { "src": "assets/images/lau/img2.jpg", "alt": "Ảnh cưới 2" },
+    { "src": "assets/images/lau/img3.jpg", "alt": "Ảnh cưới 3" },
+    { "src": "assets/images/lau/img4.jpg", "alt": "Ảnh cưới 4" },
+    { "src": "assets/images/lau/img5.jpg", "alt": "Ảnh cưới 5" },
+    { "src": "assets/images/lau/img11.jpg", "alt": "Ảnh cưới 6" }
   ],
   "wishes": [
     { "name": "Gia đình hai bên", "message": "Chúc hai con trăm năm hạnh phúc, đầu bạc răng long." },

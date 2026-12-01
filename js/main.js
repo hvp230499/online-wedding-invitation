@@ -42,19 +42,21 @@
     const dateTxt = valid ? new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' }).format(when) : '';
     $('#hDate').textContent = [w.time, dateTxt].filter(Boolean).join(' · ');
     $('#hLunar').textContent = w.lunarDate || '';
-    $('#vName').textContent = w.venue || '';
-    $('#vTime').textContent = [w.time, dateTxt].filter(Boolean).join(', ');
-    $('#vAddr').textContent = w.address || '';
-
-    // Ảnh nền hero lấy từ ảnh đầu tiên trong album (nếu tải được)
-    if (gallery[0] && gallery[0].src) {
+    // Ảnh nền hero được cấu hình riêng, không lấy từ album
+    const heroImage = w.heroImage || (gallery[0] && gallery[0].src);
+    if (heroImage) {
       const t = new Image();
-      t.onload = () => { const h = $('#top'); h.style.backgroundImage = `url("${gallery[0].src}")`; h.classList.add('has-img'); };
-      t.src = gallery[0].src;
+      t.onload = () => {
+        const h = $('#top');
+        h.style.backgroundImage = `url("${heroImage}")`;
+        h.style.backgroundPosition = w.heroPosition || '50% 50%';
+        h.classList.add('has-img');
+      };
+      t.src = heroImage;
     }
 
     countdown(when, valid);
-    couple([['Chú rể', g], ['Cô dâu', b]]);
+    couple([['Cô dâu', b], ['Chú rể', g]]);
     timeline(story);
     album(gallery);
     map(w);
@@ -64,8 +66,10 @@
     $('#open').onclick = () => { if (play) play(); openCover(); }; // chạm của khách cho phép trình duyệt phát nhạc
     rsvp(wishes);
     effects();
+    pageProgress();
+    interactiveCards();
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.sec .glass,.tl li,.person,.grid button,#map').forEach(n => { n.classList.add('rv'); io.observe(n); });
+    document.querySelectorAll('.sec .glass,.tl li,.person,.grid button,.venues iframe').forEach(n => { n.classList.add('rv'); io.observe(n); });
   }
 
   function countdown(when, valid) {
@@ -119,10 +123,48 @@
   }
 
   function map(w) {
-    const q = encodeURIComponent(`${w.venue || ''} ${w.address || ''}`.trim());
-    const embed = (w.googleMap || '').includes('/embed');
-    $('#map').src = embed ? w.googleMap : `https://www.google.com/maps?q=${q}&output=embed`;
-    $('#vLink').href = !embed && w.googleMap ? w.googleMap : `https://www.google.com/maps/search/?api=1&query=${q}`;
+    const venues = w.venues && w.venues.length ? w.venues : [{
+      title: 'Địa điểm tổ chức',
+      name: w.venue || '',
+      address: w.address || '',
+      googleMap: w.googleMap || ''
+    }];
+    const box = $('#venues');
+    box.replaceChildren();
+
+    venues.forEach((venue, index) => {
+      let mapLink = venue.googleMap || '';
+      if (mapLink.startsWith('ttps://')) mapLink = 'h' + mapLink;
+      if (mapLink && !/^https?:\/\//i.test(mapLink)) mapLink = 'https://' + mapLink;
+
+      const item = el('div', 'venue-item');
+      const card = el('article', 'glass venue');
+      if (venue.title) card.append(el('p', 'v-title', venue.title));
+      card.append(el('p', 'v-name', venue.name || venue.title || 'Địa điểm'));
+      card.append(el('p', 'v-address', venue.address || ''));
+
+      const link = el('a', 'btn', 'Chỉ đường');
+      const q = encodeURIComponent(`${venue.name || ''} ${venue.address || ''}`.trim());
+      link.href = mapLink || `https://www.google.com/maps/search/?api=1&query=${q}`;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      card.append(link);
+
+      const embed = mapLink.includes('/embed');
+      const iframe = el('iframe');
+      iframe.id = 'map-' + index;
+      iframe.title = `Bản đồ ${venue.title || venue.name || 'địa điểm tiệc cưới'}`;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      const pin = Number.isFinite(venue.latitude) && Number.isFinite(venue.longitude)
+        ? `${venue.latitude},${venue.longitude}`
+        : '';
+      iframe.src = embed
+        ? mapLink
+        : `https://www.google.com/maps?q=${encodeURIComponent(pin || `${venue.name || ''} ${venue.address || ''}`.trim())}&z=17&output=embed`;
+      item.append(card, iframe);
+      box.append(item);
+    });
   }
 
   function gift(bk) {
@@ -187,6 +229,38 @@
     render();
   }
 
+  function pageProgress() {
+    const bar = $('#pageProgress');
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = `${max > 0 ? Math.min(100, scrollY / max * 100) : 100}%`;
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
+  function interactiveCards() {
+    if (reduce || matchMedia('(pointer: coarse)').matches) return;
+    const hero = $('#top'), heroIn = hero.querySelector('.hero-in');
+    hero.addEventListener('pointermove', e => {
+      const x = (e.clientX / innerWidth - .5) * 12;
+      const y = (e.clientY / innerHeight - .5) * 8;
+      heroIn.style.transform = `translate(${x * -.35}px, ${y * -.35}px)`;
+    });
+    hero.addEventListener('pointerleave', () => { heroIn.style.transform = ''; });
+
+    document.querySelectorAll('.person,.venue,.gift').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - .5) * -3;
+        const ry = ((e.clientX - r.left) / r.width - .5) * 3;
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
   function effects() {
     if (reduce) return;
     // Hoa rơi (canvas)
@@ -194,14 +268,25 @@
     let W, H;
     const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
     size(); addEventListener('resize', size);
-    const cols = ['#f3c6d0', '#f8e1e6', '#e6d3ae'];
-    const P = Array.from({ length: innerWidth < 600 ? 14 : 26 }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, r: 4 + Math.random() * 6, s: .4 + Math.random() * .9, w: Math.random() * 6.28, v: .01 + Math.random() * .02, a: Math.random() * 6.28, c: cols[i % 3] }));
+    const cols = ['#f3c6d0', '#f8e1e6', '#e6d3ae', '#e9aab8', '#fff3d7'];
+    const density = innerWidth < 600 ? 34 : 58;
+    const P = Array.from({ length: density }, (_, i) => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 5 + Math.random() * 8,
+      s: .6 + Math.random() * 1.35,
+      w: Math.random() * 6.28,
+      v: .012 + Math.random() * .028,
+      a: Math.random() * 6.28,
+      c: cols[i % cols.length],
+      opacity: .48 + Math.random() * .42
+    }));
     (function loop() {
       cx.clearRect(0, 0, W, H);
       P.forEach(p => {
         p.y += p.s; p.w += p.v; p.x += Math.sin(p.w) * .6; p.a += .01;
         if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
-        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.globalAlpha = .75; cx.fillStyle = p.c;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.globalAlpha = p.opacity; cx.fillStyle = p.c;
         cx.beginPath(); cx.ellipse(0, 0, p.r, p.r * .55, 0, 0, 6.283); cx.fill(); cx.restore();
       });
       requestAnimationFrame(loop);
@@ -209,11 +294,11 @@
     // Tim bay nhẹ
     const hs = $('#hearts');
     setInterval(() => {
-      if (document.hidden || hs.children.length > 8) return;
+      if (document.hidden || hs.children.length > 22) return;
       const h = el('span', 'heart', '♥');
-      h.style.cssText = `left:${Math.random() * 100}%;font-size:${12 + Math.random() * 16}px;animation-duration:${8 + Math.random() * 5}s;--dx:${(Math.random() - .5) * 80}px`;
+      h.style.cssText = `left:${Math.random() * 100}%;font-size:${14 + Math.random() * 22}px;animation-duration:${6 + Math.random() * 5}s;--dx:${(Math.random() - .5) * 130}px`;
       h.addEventListener('animationend', () => h.remove());
       hs.append(h);
-    }, 1800);
+    }, 650);
   }
 })();
