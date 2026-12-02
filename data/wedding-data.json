@@ -10,7 +10,7 @@
   "groom": {
     "name": "Huỳnh Văn Phương",
     "nickname": "Huỳnh Phương",
-    "avatar": "assets/images/lau/img18.jpg",
+    "avatar": "assets/images/lau/groom-portrait.jpg",
     "description": "Chàng kỹ sư trầm tính, thích nấu ăn và đi bộ đường dài. Phương tin rằng những điều bền lâu bắt đầu từ sự chân thành.",
     "facebook": "https://www.facebook.com/lau.vothimy",
     "phone": "0964620663"
@@ -19,11 +19,17 @@
     "date": "2027-04-17",
     "time": "11:30",
     "lunarDate": "Nhằm ngày 11 tháng 03 năm Bính Ngọ",
+    "parents": {
+      "bride": { "father": "Hải", "mother": "Linh" },
+      "groom": { "father": "Thi", "mother": "Gái" }
+    },
     "heroImage": "assets/images/lau/img16.jpg",
-    "heroPosition": "50% 50%",
+    "heroPosition": "50% 100%",
     "venues": [
       {
         "title": "Tiệc Vu Quy",
+        "date": "2027-04-16",
+        "time": "11:00",
         "name": "Tư gia cô dâu",
         "address": "Trại Mộc Ông Quý",
         "googleMap": "https://maps.app.goo.gl/7UBovgpBmKciRoVUA",
@@ -32,6 +38,8 @@
       },
       {
         "title": "Tiệc Thành Hôn",
+        "date": "2027-04-17",
+        "time": "11:30",
         "name": "Tư gia chú rể",
         "address": "Thôn Vinh Thanh Nam, xã Phú Vinh",
         "googleMap": "https://maps.app.goo.gl/m4RGHt3pPbxkueD3A",
@@ -44,11 +52,12 @@
     "url": "assets/music/wedding.mp3"
   },
   "bank": {
-    "bankName": "Vietcombank",
-    "bankCode": "VCB",
-    "accountNumber": "0123456789",
-    "accountName": "NGUYEN MINH QUAN",
-    "qrImage": ""
+    "bankName": "NGÂN HÀNG MẪU",
+    "bankCode": "",
+    "accountNumber": "0000000000",
+    "accountName": "CHỦ TÀI KHOẢN MẪU",
+    "qrImage": "",
+    "isDemo": true
   },
   "story": [
     {
@@ -71,17 +80,32 @@
     },
     {
       "date": "Ngày 16, Tháng 11, 2025",
-      "title": "Lời dặm ngõ",
-      "text": "Hai bên gia đình chính thưc gặp mặt và xin phép cho đôi bạn trẻ chính thức quen nhau.",
+      "title": "Lễ dạm ngõ",
+      "text": "Hai bên gia đình chính thức gặp mặt và xin phép cho đôi bạn trẻ chính thức quen nhau.",
       "image": "assets/images/lau/img17.jpg"
     }
   ],
   "gallery": [
+    { "src": "assets/images/lau/img1.jpg", "alt": "Ảnh cưới 1" },
     { "src": "assets/images/lau/img2.jpg", "alt": "Ảnh cưới 2" },
     { "src": "assets/images/lau/img3.jpg", "alt": "Ảnh cưới 3" },
     { "src": "assets/images/lau/img4.jpg", "alt": "Ảnh cưới 4" },
     { "src": "assets/images/lau/img5.jpg", "alt": "Ảnh cưới 5" },
-    { "src": "assets/images/lau/img11.jpg", "alt": "Ảnh cưới 6" }
+    { "src": "assets/images/lau/img6.jpg", "alt": "Ảnh cưới 6" },
+    { "src": "assets/images/lau/img7.jpg", "alt": "Ảnh cưới 7" },
+    { "src": "assets/images/lau/img8.jpg", "alt": "Ảnh cưới 8" },
+    { "src": "assets/images/lau/img9.jpg", "alt": "Ảnh cưới 9" },
+    { "src": "assets/images/lau/img10.jpg", "alt": "Ảnh cưới 10" },
+    { "src": "assets/images/lau/img11.jpg", "alt": "Ảnh cưới 11" },
+    { "src": "assets/images/lau/img12.jpg", "alt": "Ảnh cưới 12" },
+    { "src": "assets/images/lau/img13.jpg", "alt": "Ảnh cưới 13" },
+    { "src": "assets/images/lau/img14.jpg", "alt": "Ảnh cưới 14" },
+    { "src": "assets/images/lau/img15.jpg", "alt": "Ảnh cưới 15" },
+    { "src": "assets/images/lau/img16.jpg", "alt": "Ảnh cưới 16" },
+    { "src": "assets/images/lau/img17.jpg", "alt": "Ảnh cưới 17" },
+    { "src": "assets/images/lau/img18.jpg", "alt": "Ảnh cưới 18" },
+    { "src": "assets/images/lau/img19.jpg", "alt": "Ảnh cưới 19" },
+    { "src": "assets/images/lau/img20.jpg", "alt": "Ảnh cưới 20" }
   ],
   "wishes": [
     { "name": "Gia đình hai bên", "message": "Chúc hai con trăm năm hạnh phúc, đầu bạc răng long." },

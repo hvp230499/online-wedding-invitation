@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thiệp cưới online</title>
 <meta name="description" content="Trân trọng kính mời bạn đến chung vui trong ngày cưới của chúng tôi.">
-<meta name="theme-color" content="#fbf7ef">
+<meta name="theme-color" content="#380000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <noscript><style>.cover{display:none}body.locked{overflow:auto}</style></noscript>
 </head>
@@ -16,11 +16,13 @@
 <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
 <div class="cover" id="cover" role="dialog" aria-label="Mở thiệp cưới">
   <div class="cover-card">
-    <span class="cover-flower flower-one" aria-hidden="true">❀</span>
-    <span class="cover-flower flower-two" aria-hidden="true">❀</span>
-    <p class="save">Thiệp mời cưới</p>
+    <span class="cover-flower flower-one" aria-hidden="true">囍</span>
+    <span class="cover-flower flower-two" aria-hidden="true">囍</span>
+    <p class="cover-era">THIỆP HỒNG · PHONG VỊ NHẬT BÌNH</p>
+    <p class="save">Trân trọng kính mời</p>
     <p class="c-names" id="cNames">&nbsp;</p>
-    <div class="cover-divider"><span></span><i>&amp;</i><span></span></div>
+    <div class="cover-divider"><span></span><i>❦</i><span></span></div>
+    <p class="cover-date" id="cDate"></p>
     <button class="btn" id="open" type="button">Mở thiệp</button>
   </div>
 </div>
@@ -29,20 +31,91 @@
 <audio id="bgm" loop preload="none"></audio>
 <button id="music" class="music" type="button" aria-label="Bật hoặc tắt nhạc nền" hidden><span></span><span></span><span></span></button>
 
-<header class="hero" id="top">
-  <div class="hero-ornament" aria-hidden="true"><span>❀</span></div>
-  <div class="hero-in">
-    <p class="save">Trân trọng kính mời</p>
-    <h1><span id="hGroom">Chú rể</span><i>&amp;</i><span id="hBride">Cô dâu</span></h1>
-    <p class="hero-date" id="hDate"></p>
-    <p class="hero-lunar" id="hLunar"></p>
-    <a class="btn" href="#rsvp">Xác nhận tham dự</a>
-  </div>
-  <a class="scroll-cue" href="#countdown" aria-label="Cuộn xuống"><span></span></a>
-</header>
-
 <main>
+  <header class="hero" id="top">
+    <div class="hero-ornament" aria-hidden="true"><span>囍</span></div>
+    <div class="hero-in">
+      <p class="hero-era">LỄ THÀNH HÔN · CỔ PHỤC VIỆT</p>
+      <p class="save">Trân trọng kính mời</p>
+      <h1><span id="hGroom">Chú rể</span><i>&amp;</i><span id="hBride">Cô dâu</span></h1>
+      <p class="hero-date" id="hDate"></p>
+      <p class="hero-lunar" id="hLunar"></p>
+      <p class="hero-motto">Nét xưa kết duyên mới</p>
+      <a class="btn" href="#rsvp">Xác nhận tham dự</a>
+    </div>
+    <a class="scroll-cue" href="#couple" aria-label="Cuộn xuống"><span></span></a>
+  </header>
+
+  <section class="sec" id="couple">
+    <p class="section-kicker">Một lời ước hẹn</p>
+    <h2>Cô dâu &amp; Chú rể</h2>
+    <div class="couple" id="coupleBox"></div>
+  </section>
+
+  <section class="sec" id="event-info">
+    <p class="section-kicker">Ngày lành · Giờ tốt</p>
+    <h2>Thông tin lễ cưới</h2>
+    <div class="event-layout">
+      <article class="event-card" id="eventCard">
+        <p class="event-intro">Trân trọng kính mời bạn đến chung vui cùng gia đình</p>
+        <div class="family-groups" id="parentGroups" hidden>
+          <div class="family-group">
+            <span>Gia đình cô dâu</span>
+            <strong id="brideFather"></strong>
+            <strong id="brideMother"></strong>
+          </div>
+          <div class="family-group">
+            <span>Gia đình chú rể</span>
+            <strong id="groomFather"></strong>
+            <strong id="groomMother"></strong>
+          </div>
+        </div>
+        <p class="event-couple" id="eventCouple"></p>
+        <p class="event-time"><span id="eventTime"></span><span id="eventDate"></span></p>
+        <p class="event-lunar" id="eventLunar"></p>
+        <div class="event-venues" id="eventVenues"></div>
+        <a class="btn" href="#rsvp">Xác nhận tham dự</a>
+      </article>
+      <aside class="calendar-card" aria-label="Lịch các buổi lễ">
+        <h3 id="calendarMonth"></h3>
+        <div class="calendar-grid calendar-weekdays" aria-hidden="true">
+          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+        </div>
+        <div class="calendar-grid" id="calendarDays"></div>
+        <div class="calendar-links" id="calendarLinks"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec wide" id="gallery">
+    <p class="section-kicker">Kỷ vật ngày chung đôi</p>
+    <h2>Album ảnh cưới</h2>
+    <div class="carousel" id="galleryCarousel" aria-label="Album ảnh cưới">
+      <button class="carousel-arrow" id="galleryPrev" type="button" aria-label="Ảnh trước">
+        <span aria-hidden="true">‹</span>
+      </button>
+      <div class="carousel-stage" id="carouselStage" role="group" tabindex="0" aria-label="Ảnh cưới"></div>
+      <button class="carousel-arrow" id="galleryNext" type="button" aria-label="Ảnh tiếp theo">
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="carousel-counter" id="carouselCounter" aria-live="polite"></p>
+  </section>
+
+  <section class="sec" id="story">
+    <p class="section-kicker">Từ lần đầu gặp gỡ</p>
+    <h2>Chuyện tình của chúng mình</h2>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <section class="sec" id="venue">
+    <p class="section-kicker">Lễ vu quy · Lễ thành hôn</p>
+    <h2>Địa điểm tổ chức</h2>
+    <div class="venues" id="venues"></div>
+  </section>
+
   <section class="sec" id="countdown">
+    <p class="section-kicker">Đếm từng khoảnh khắc</p>
     <h2>Đếm ngược đến ngày vui</h2>
     <div class="cd glass" id="cd" role="timer" aria-live="off">
       <div><b id="cdD">--</b><small>ngày</small></div>
@@ -52,43 +125,40 @@
     </div>
   </section>
 
-  <section class="sec" id="couple">
-    <h2>Cô dâu &amp; Chú rể</h2>
-    <div class="couple" id="coupleBox"></div>
-  </section>
-
-  <section class="sec" id="story">
-    <h2>Chuyện tình của chúng mình</h2>
-    <ol class="tl" id="tl"></ol>
-  </section>
-
-  <section class="sec wide" id="gallery">
-    <h2>Album ảnh cưới</h2>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="sec" id="venue">
-    <h2>Địa điểm tổ chức</h2>
-    <div class="venues" id="venues"></div>
-  </section>
-
   <section class="sec" id="rsvp">
+    <p class="section-kicker">Phản hồi trực tiếp</p>
     <h2>Xác nhận tham dự &amp; gửi lời chúc</h2>
     <form class="glass form" id="form">
       <label>Họ và tên<input name="name" required maxlength="60" autocomplete="name"></label>
       <label>Bạn sẽ tham dự chứ?
         <select name="attend"><option value="yes">Có, mình sẽ đến</option><option value="no">Rất tiếc, mình không đến được</option></select>
       </label>
-      <label>Số người đi cùng<input name="guests" type="number" min="1" max="10" value="1"></label>
+      <fieldset class="rsvp-events" id="rsvpEvents">
+        <legend>Bạn dự định tham dự buổi nào?</legend>
+        <div class="event-choices" id="eventChoices"></div>
+      </fieldset>
+      <label>Số người tham dự (tính cả bạn)<input name="guests" type="number" min="1" max="10" value="1"></label>
       <label>Lời chúc gửi đến cô dâu chú rể<textarea name="message" rows="3" maxlength="300"></textarea></label>
-      <button class="btn" type="submit">Gửi xác nhận</button>
-      <p class="note" id="formNote" role="status">Thông tin được lưu ngay trên trình duyệt của bạn.</p>
+      <button class="btn" type="submit">Soạn tin nhắn Zalo</button>
+      <textarea class="rsvp-message" id="rsvpMessage" rows="6" readonly aria-label="Nội dung tin nhắn Zalo" hidden></textarea>
+      <button class="btn ghost" id="copyRsvpMessage" type="button" hidden>Sao chép lời nhắn</button>
+      <a class="btn" id="sendZalo" target="_blank" rel="noopener noreferrer" hidden>Mở Zalo của chú rể</a>
+      <p class="note" id="formNote" role="status">Sau khi soạn, hãy sao chép lời nhắn, mở Zalo với chú rể, dán và nhấn Gửi.</p>
     </form>
+    <div class="guestbook">
+      <h3>Lời chúc gửi trao</h3>
+      <ul class="wishes" id="wishList"></ul>
+    </div>
   </section>
 
   <section class="sec" id="gift">
-    <h2>Mừng cưới</h2>
-    <div class="glass gift">
+    <p class="section-kicker">Hộp quà mừng</p>
+    <h2>Gửi trao tấm lòng</h2>
+    <button class="gift-box" id="giftBox" type="button" aria-expanded="false" aria-controls="giftDetails">
+      <span class="gift-box-art" aria-hidden="true"><span>囍</span></span>
+      <span>Chạm để mở</span>
+    </button>
+    <div class="glass gift gift-details" id="giftDetails" hidden>
       <img id="qr" alt="Mã QR chuyển khoản mừng cưới" width="220" height="220" loading="lazy">
       <dl>
         <dt>Ngân hàng</dt><dd id="bName"></dd>
@@ -99,10 +169,6 @@
     </div>
   </section>
 
-  <section class="sec" id="wishes">
-    <h2>Lời chúc từ mọi người</h2>
-    <ul class="wishes" id="wishList"></ul>
-  </section>
 </main>
 
 <footer class="foot"><p id="fNames"></p><p>Cảm ơn bạn đã dành tình cảm cho chúng mình.</p></footer>
